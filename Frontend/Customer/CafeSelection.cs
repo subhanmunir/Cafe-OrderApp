@@ -64,7 +64,7 @@ public partial class CafeWindow
         Add(picks, Heading("Top items at " + cafe, 24));
         try {
             ReadItemRatings();
-            var ranked = RankedDishes().Take(3).ToList();
+            var ranked = RankedDishes().ToList();
             if (ranked.Count == 0)
                 Add(picks, Label("Dishes appear here after customers rate their collected orders.", 14, Muted), 6);
             foreach (var dish in ranked) {

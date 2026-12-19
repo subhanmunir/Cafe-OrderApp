@@ -25,8 +25,11 @@ public partial class CafeWindow
     {
         ReadAvailability();
         stars = new HashSet<string>(Call("favourites").Split('\n'));
-        itemRatings.Clear();
-        if (category == "All items" && student) ReadItemRatings();
+        try {
+            ReadItemRatings();
+        } catch (InvalidOperationException) {
+            itemRatings.Clear();
+        }
         var categories = new StackPanel();
         var rail = Pin(content, Scroll(Pad(categories, 12, 20)), Dock.Left);
         rail.Background = Mint;
@@ -73,8 +76,8 @@ public partial class CafeWindow
         string last = null;
         string searchText = query.Text.Trim();
         var featured = new List<Dish>();
-        if (student && category == "All items" && searchText.Length == 0) {
-            featured = RankedDishes().Take(5).ToList();
+        if (category == "All items" && searchText.Length == 0) {
+            featured = RankedDishes().ToList();
             if (featured.Count == 0) {
                 Add(dishList, Pad(Heading("Top items", 22, Red), 0, 10));
                 Add(dishList, Label("Dishes appear here after customers rate their collected orders.", 14, Muted));
@@ -110,8 +113,8 @@ public partial class CafeWindow
             star.ToolTip = liked ? "Remove favourite" : "Save favourite";
             var product = Add(row, new StackPanel { VerticalAlignment = VerticalAlignment.Center });
             Add(product, Label(d.Name, 15, Green, true));
-            if (isFeatured) {
-                var rating = itemRatings[d.Name];
+            ItemRating rating;
+            if (itemRatings.TryGetValue(d.Name, out rating)) {
                 Add(product, Label(rating.Average.ToString("0.0") + " ★  (" + rating.Count +
                     (rating.Count == 1 ? " rating)" : " ratings)"), 13, Muted), 3);
             }

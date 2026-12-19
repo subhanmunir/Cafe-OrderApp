@@ -1,7 +1,7 @@
 #pragma once
 
 bool saveOrder(const Cafe& cafe, const CartSummary& summary, const std::string& account,
-               std::string& orderNumber, const std::vector<int>& times = {}) {
+               std::string& orderNumber, const std::vector<int>& times) {
     const auto timestamp = currentMilliseconds();
     std::string orderDirectory;
     // Creating the directory reserves the order number across running copies of the app.
@@ -27,16 +27,9 @@ bool saveOrder(const Cafe& cafe, const CartSummary& summary, const std::string& 
           << "Customer: " << account << '\n'
           << totalLabel << summary.total << '\n'
           << "Payment: " << demoPayment << '\n';
-    if (times.empty()) {
-        const long long demoSeconds = summary.hasPickupEstimate
-            ? summary.pickupMinutes * 60 : defaultPickupSeconds;
-        order << "Demo pickup seconds: " << demoSeconds << '\n';
-        showPickupEstimate(order, summary);
-    } else {
-        order << "Item minutes:";
-        for (int minutes : times) order << ' ' << minutes;
-        order << "\nEstimated pickup: " << *std::max_element(times.begin(), times.end()) << " minutes\n";
-    }
+    order << "Item minutes:";
+    for (int minutes : times) order << ' ' << minutes;
+    order << "\nEstimated pickup: " << *std::max_element(times.begin(), times.end()) << " minutes\n";
     order << "Items:\n" << summary.items;
     order.close();
 

@@ -1,0 +1,13 @@
+Order: 1797674835263-1
+Status: Collected
+Cafe: Concordia 2
+Customer: non-student email hafizxyed68@gmail.com
+Total: PKR 1400
+Payment: Paid (demo wallet)
+Item minutes: 10
+Estimated pickup: 10 minutes
+Delay minutes: 5
+Counter status: 3 45
+Rating: 1 3
+Items:
+C2 Special Pizza Large x 1 - PKR 1400

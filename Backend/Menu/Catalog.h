@@ -7,7 +7,6 @@ const char* const favouriteFile = "favourites.txt";
 const std::string refundedPayment = "Refunded (demo wallet)";
 const char* const demoPayment = "Paid (demo wallet)";
 const int preparingAfterSeconds = 10;
-const int defaultPickupSeconds = 60;
 const std::string totalLabel = "Total: PKR ";
 struct MenuItem {
     std::string name;
@@ -23,8 +22,6 @@ struct Cafe {
 struct CartSummary {
     std::string items;
     long long total = 0;
-    long long pickupMinutes = 0;
-    bool hasPickupEstimate = true;
 };
 
 bool parsePositiveInteger(const std::string& text, int& value) {

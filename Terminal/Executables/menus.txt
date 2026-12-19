@@ -1,0 +1,123 @@
+Concordia 2
+Chicken Achari Boti Plate|380||BBQ
+Chicken Bala Leg Piece|180||BBQ
+Chicken Malai Boti 5 Pieces|380||BBQ
+Chicken Malai Boti 8 Pieces|500||BBQ
+Chicken Reshmi Kebab|400||BBQ
+Chicken Seekh Kebab 4 Pieces|350||BBQ
+Chicken Tikka Boti Plate|350||BBQ
+Chicken Tikka Masala Boti Plate|450||BBQ
+Chicken Tikka Piece|350||BBQ
+Aloo Paratha|140||Breakfast
+Aloo Paratha Cheese|210||Breakfast
+Bread Slice|30||Breakfast
+Chicken Cheese Roll Paratha|270||Breakfast
+Chicken Paratha|200||Breakfast
+Chicken Roll Paratha|250||Breakfast
+Fried Omelette|60||Breakfast
+Lachha Paratha|100||Breakfast
+Omelette Cheese|120||Breakfast
+Paratha|60||Breakfast
+Paratha Cheese|120||Breakfast
+Afghani Burger Double|300||Burger
+Afghani Burger Plain|200||Burger
+Afghani Burger Single|250||Burger
+Chapli Kebab Burger|300||Burger
+Chicken Cheese Burger|340||Burger
+Chicken Zinger Burger|320||Burger
+Egg Shami Burger|180||Burger
+Grilled Chicken Burger|420||Burger
+Hot Dog Cheese Burger|280||Burger
+Shami Burger|150||Burger
+Tikka Burger|350||Burger
+Banana Bread|180||Dessert
+Brownie|220||Dessert
+Chocolate Brownie|250||Dessert
+Chocolate Chip Cake Slice|280||Dessert
+Chocolate Eclair|170||Dessert
+Chocolate Mousse Large|220||Dessert
+Cookies|180||Dessert
+Cream Roll|160||Dessert
+Donuts|150||Dessert
+Filled Donut|240||Dessert
+Icing Cupcake|170||Dessert
+Mini Donut|130||Dessert
+Pastry|230||Dessert
+Coffee|150||Drinks
+Green Tea|50||Drinks
+Hot Chocolate|240||Drinks
+Nes Ice Tea|150||Drinks
+Nestea|110||Drinks
+Tea Double Tea Bag|70||Drinks
+Tea Single Tea Bag|60||Drinks
+French Fries OPPA|250||Fries
+Large Fries|240||Fries
+Loaded Fries|370||Fries
+Small Fries|130||Fries
+Apple Juice|280||Juices
+Carrot Juice|150||Juices
+Lemon Mint Juice|150||Juices
+Orange Juice|200||Juices
+Peach Juice|200||Juices
+Pineapple Juice|270||Juices
+Pomegranate Juice|450||Juices
+C2 Special Pasta|430||Pasta
+Creamy Chicken Pasta|400||Pasta
+C2 Special Pizza Large|1400||Pizza
+C2 Special Pizza Medium|1000||Pizza
+C2 Special Pizza Small|500||Pizza
+Chicken Tikka Pizza Large|1200||Pizza
+Chicken Tikka Pizza Medium|800||Pizza
+Chicken Tikka Pizza Small|400||Pizza
+Mini Pizza|240||Pizza
+Tikka Pizza Large|1300||Pizza
+Tikka Pizza Medium|870||Pizza
+Tikka Pizza Small|450||Pizza
+Tikka Pizza XL|1500||Pizza
+Chicken Jumbo Cheese Roll Paratha|400||RollParatha
+Chicken Jumbo Roll Paratha|300||RollParatha
+Chicken Malai Boti Roll Paratha|350||RollParatha
+Chicken Mayo Roll Paratha|250||RollParatha
+Chicken Roll Paratha Spicy|260||RollParatha
+Chicken Seekh Kebab Roll Paratha|260||RollParatha
+Zinger Roll Paratha|320||RollParatha
+Zinger Roll Paratha Cheese|370||RollParatha
+Chicken Cheese Croissant Sandwich|250||Sandwich
+Chicken Mayo Sandwich|200||Sandwich
+Chicken Sandwich|210||Sandwich
+Chicken Tikka Sandwich|230||Sandwich
+Club Sandwich|350||Sandwich
+Fried Sandwich|240||Sandwich
+Panini Sandwich|320||Sandwich
+Tikka Sandwich 2 Pieces|150||Sandwich
+Tikka Sandwich 4 Pieces|300||Sandwich
+Apple Banana Shake|200||Shakes
+Banana Oreo Shake|210||Shakes
+Chocolate Shake|200||Shakes
+Cold Coffee Shake|200||Shakes
+Date Shake|220||Shakes
+Mango Shake|200||Shakes
+Milo Shake|200||Shakes
+Oreo Shake|200||Shakes
+Chicken Cheese Shawarma|280||Shawarma
+Chicken Shawarma|240||Shawarma
+Chicken Bread|190||Snacks
+Chicken Cheese Patties|170||Snacks
+Chicken Patties|150||Snacks
+Chicken Shashlik Stick|200||Snacks
+Pakora Half|150||Snacks
+Pizza Roll|190||Snacks
+Roll|70||Snacks
+Samosa|50||Snacks
+Chicken Wrap|250||Wraps
+Tortilla Wrap|350||Wraps
+Chicken Biryani|300||Rice
+Pulao|250||Rice
+Chicken Curry|300||Curry
+Roti|20||Bread
+Naan|35||Bread
+
+Demo Cafe 1
+Chicken roll|180|5
+Fries|120|4
+Tea|60|2
