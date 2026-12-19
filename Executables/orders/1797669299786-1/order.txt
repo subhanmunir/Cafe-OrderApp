@@ -1,0 +1,13 @@
+Order: 1797669299786-1
+Status: Collected
+Cafe: Concordia 2
+Customer: student 111111
+Total: PKR 140
+Payment: Paid (demo wallet)
+Item minutes: 10
+Estimated pickup: 10 minutes
+Delay minutes: 0
+Counter status: 4 20
+Rating: 1 5
+Items:
+Aloo Paratha x 1 - PKR 140

@@ -1,0 +1,22 @@
+non-student cafe_demo
+cafe-demo-only
+student 12
+1234
+student 595667
+1234
+non-student subhan
+1234
+student 1
+1
+student 59666
+1234
+student 1234
+1234
+student 595666
+1234
+student 111111
+1111
+non-student email hafizxyed68@gmail.com
+1111
+profile non-student email hafizxyed68@gmail.com
+hafizxyed68@gmail.com	03161591489	Subhan Munir

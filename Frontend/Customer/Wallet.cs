@@ -1,0 +1,42 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Markup;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+
+public partial class CafeWindow
+{
+    long balance;
+    Button walletButton;
+
+    void RefreshBalance()
+    {
+        balance = long.Parse(Call("wallet").Split('\n')[0]);
+        walletButton.Content = "Wallet    " + Money(balance);
+    }
+
+    void WalletPage()
+    {
+        var sheet = Sheet("Wallet");
+        Add(sheet, Heading(Money(balance), 40, Red), 14);
+        Add(sheet, Label("Available for café orders", 15, Muted), 12);
+        Add(sheet, Heading("Transactions", 25), 32);
+        foreach (var line in Call("wallet").Split('\n').Skip(1))
+        {
+            var f = line.Split('\t');
+            long n = long.Parse(f[2]);
+            var row = Row(Label(f[1] + "\n" + f[0], 14), Label((n < 0 ? "− " : "+ ") + Money(Math.Abs(n)), 16, n < 0 ? Red : Green, true));
+            Add(sheet, Pad(row, 0, 14));
+            Line(sheet);
+        }
+    }
+}
