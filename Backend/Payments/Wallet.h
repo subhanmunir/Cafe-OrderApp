@@ -6,11 +6,10 @@ struct Transaction {
     std::string description;
 };
 
-bool readWalletBalance(const std::string& account, long long& balance,
-                       std::vector<Transaction>* history = nullptr) {
-    std::vector<SavedOrder> orders;
+bool calculateWalletBalance(const std::string& account, const std::vector<SavedOrder>& orders,
+                            long long& balance, std::vector<Transaction>* history = nullptr) {
     std::vector<std::string> recharges;
-    if (!loadAccountOrders(account, orders) || !readLines(rechargeFile, recharges)) {
+    if (!readLines(rechargeFile, recharges)) {
         return false;
     }
     balance = startingBalance;
@@ -35,6 +34,7 @@ bool readWalletBalance(const std::string& account, long long& balance,
         }
     }
     for (const SavedOrder& order : orders) {
+        if (order.customer != account) continue;
         if (order.payment == demoPayment) {
             if (order.amount > balance) {
                 return false;

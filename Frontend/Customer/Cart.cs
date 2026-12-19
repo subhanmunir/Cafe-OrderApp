@@ -82,22 +82,28 @@ public partial class CafeWindow
 
     void Reorder(Receipt order)
     {
+        ReadAvailability();
         var additions = new Dictionary<Dish,int>();
         var preview = new List<string>();
         foreach (var line in order.Items)
         {
             Dish dish = dishes.FirstOrDefault(x => x.Name == line[1]);
             int quantity = int.Parse(line[2]);
-            if (dish == null || quantity <= 0) {
+            if (dish == null || quantity <= 0 || dish.Available <= dish.Count) {
                 preview.Add("Unavailable    " + line[3]);
                 continue;
             }
             int previous;
             additions.TryGetValue(dish, out previous);
+            long remaining = dish.Available - dish.Count - previous;
+            if (quantity > remaining) {
+                preview.Add("Skipped " + dish.Name + " (only " + remaining + " more available)");
+                continue;
+            }
             additions[dish] = checked(previous + quantity);
             preview.Add(quantity + " × " + dish.Name + "    " + Money((long)dish.Price * quantity));
         }
-        if (additions.Count == 0) throw new Exception("These items are no longer on the menu.");
+        if (additions.Count == 0) throw new Exception(string.Join("\n", preview));
         foreach (var pair in additions)
             if (pair.Value > int.MaxValue - pair.Key.Count) throw new Exception("Quantity too large.");
         long total = additions.Sum(pair => (long)pair.Key.Price * pair.Value);

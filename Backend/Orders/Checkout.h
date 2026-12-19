@@ -2,6 +2,7 @@
 
 bool saveOrder(const Cafe& cafe, const CartSummary& summary, const std::string& account,
                std::string& orderNumber, const std::vector<int>& times) {
+    if (times.empty()) return false;
     const auto timestamp = currentMilliseconds();
     std::string orderDirectory;
     // Creating the directory reserves the order number across running copies of the app.

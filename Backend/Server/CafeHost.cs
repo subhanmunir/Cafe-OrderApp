@@ -117,6 +117,11 @@ internal static class CafeHost
             return;
         }
         string token = request.Headers[RemoteCafe.SessionHeader];
+        if (action == "logout") {
+            if (token != null) RemoveSession(token);
+            Write(response, "");
+            return;
+        }
         bool login = action == "logincontact" || action == "registerprofile" || (action == "login" && first == "staff");
         bool publicRead = action == "menu" || action == "itemratings";
         if (login && sessions.Count >= 512) {
@@ -149,8 +154,6 @@ internal static class CafeHost
             } else if (login) {
                 if (!failures.TryGetValue(address, out attempts)) failures[address] = attempts = new Attempts();
                 attempts.Failures++;
-            } else if (action == "logout") {
-                RemoveSession(token);
             }
             Write(response, result);
         } finally {

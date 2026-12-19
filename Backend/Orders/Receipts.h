@@ -90,9 +90,14 @@ bool readOrder(const std::string& number, SavedOrder& order) {
         } else if (key == "Item minutes") {
             std::istringstream times(value);
             int minutes;
-            while (times >> minutes) order.itemMinutes.push_back(minutes);
+            while (times >> std::ws && !times.eof()) {
+                if (!(times >> minutes) || minutes < 1 || minutes > 1440) return false;
+                order.itemMinutes.push_back(minutes);
+            }
+            if (order.itemMinutes.empty()) return false;
         } else if (key == "Delay minutes") {
-            std::istringstream(value) >> order.extraMinutes;
+            if (!(std::istringstream(value) >> order.extraMinutes) ||
+                order.extraMinutes < 0 || order.extraMinutes > 10) return false;
         } else if (key == "Counter status") {
             std::istringstream fields(value);
             int counter, state;
@@ -118,6 +123,7 @@ bool readOrder(const std::string& number, SavedOrder& order) {
             }
         }
     }
+    if (!order.itemMinutes.empty() && order.itemMinutes.size() != order.items.size()) return false;
     if (file.bad() || order.number != number || order.customer.empty() ||
         order.cafe.empty() || order.items.empty() || order.amount <= 0) {
         return false;
@@ -157,7 +163,7 @@ bool loadAccountOrders(const std::string& account, std::vector<SavedOrder>& orde
                 complete = false;
             }
         } else if (!order.customer.empty() && (account.empty() || order.customer == account)) {
-            orders.push_back(order);
+            orders.push_back(std::move(order));
         }
     }
 }

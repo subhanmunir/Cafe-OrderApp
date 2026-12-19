@@ -94,7 +94,7 @@ std::string run(Session& session, const std::string& action, const std::string& 
         std::sort(orders.begin(), orders.end(), [](const SavedOrder& x, const SavedOrder& y) {
             return x.timestamp == y.timestamp ? x.suffix > y.suffix : x.timestamp > y.timestamp;
         });
-        for (auto& order : orders) {
+        for (const auto& order : orders) {
             if (action == "orders") {
                 out << "O\t" << order.number << '\t' << order.cafe << '\t' << localDate(order.timestamp)
                     << '\t' << currentStatus(order) << '\t' << pickupStatus(order) << '\t'
@@ -103,8 +103,9 @@ std::string run(Session& session, const std::string& action, const std::string& 
                 int index = 0;
                 for (const auto& item : order.items) {
                     ++index;
+                    const auto rating = order.ratings.find(index);
                     out << "I\t" << item.name << '\t' << item.quantity << '\t' << item.line
-                        << '\t' << order.ratings[index] << '\t';
+                        << '\t' << (rating == order.ratings.end() ? 0 : rating->second) << '\t';
                     if (order.itemMinutes.size() >= static_cast<std::size_t>(index))
                         out << order.itemMinutes[index - 1] + itemDelay(order, item);
                     out << '\n';

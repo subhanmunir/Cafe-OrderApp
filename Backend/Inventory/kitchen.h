@@ -64,7 +64,7 @@ int itemDelay(const SavedOrder& order, const ReceiptItem& item) {
     if (order.counterStates.empty()) return order.extraMinutes;
     const auto states = counterStates(order);
     auto state = states.find(counterForDish(item.name));
-    return state == states.end() || state->second < 0 ? order.extraMinutes : counterDelay(state->second);
+    return state == states.end() ? order.extraMinutes : counterDelay(state->second);
 }
 
 std::string dayOf(long long timestamp) {
@@ -137,13 +137,14 @@ struct Kitchen {
             result << '\n';
         }
         if (!counter) return result.str();
+        orders.erase(std::remove_if(orders.begin(), orders.end(), [](const SavedOrder& order) {
+            return order.cafe != menu.name || order.itemMinutes.empty() ||
+                   (order.status != "Pending" && order.status != "Preparing" && order.status != "Ready for pickup");
+        }), orders.end());
         std::sort(orders.begin(), orders.end(), [](const SavedOrder& a, const SavedOrder& b) {
-            return a.timestamp < b.timestamp;
+            return a.timestamp == b.timestamp ? a.suffix < b.suffix : a.timestamp < b.timestamp;
         });
         for (const auto& order : orders) {
-            if (order.cafe != menu.name || order.itemMinutes.empty() ||
-                (order.status != "Pending" && order.status != "Preparing" && order.status != "Ready for pickup"))
-                continue;
             const auto states = counterStates(order);
             auto state = states.find(counter);
             if (state == states.end() || state->second >= 40) continue;

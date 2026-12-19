@@ -19,6 +19,7 @@ public partial class CafeWindow
     {
         kitchenPage = target;
         lastBoard = null;
+        limits = null;
         lastWarning = null;
         soldLabels.Clear();
         salesButtons.Clear();

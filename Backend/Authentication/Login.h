@@ -30,9 +30,11 @@ void authenticate(Session& session, bool signup, bool student, std::string id, c
 
 std::string phoneDigits(const std::string& input) {
     std::string digits;
-    for (char ch : input) {
+    for (std::size_t i = 0; i < input.size(); ++i) {
+        const char ch = input[i];
+        if (i == 0 && ch == '+') continue;
         if (ch >= '0' && ch <= '9') digits += ch;
-        else if (ch != '+' && ch != '-' && ch != ' ' && ch != '(' && ch != ')') return "";
+        else if (ch != '-' && ch != ' ' && ch != '(' && ch != ')') return "";
     }
     return digits.size() >= 7 && digits.size() <= 15 ? digits : "";
 }

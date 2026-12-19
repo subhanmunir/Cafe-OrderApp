@@ -18,19 +18,21 @@ public partial class CafeWindow
     long balance;
     Button walletButton;
 
-    void RefreshBalance()
+    string[] RefreshBalance()
     {
-        balance = long.Parse(Call("wallet").Split('\n')[0]);
+        var wallet = Call("wallet").Split('\n');
+        balance = long.Parse(wallet[0]);
         walletButton.Content = "Wallet    " + Money(balance);
+        return wallet;
     }
 
-    void WalletPage()
+    void WalletPage(string[] wallet)
     {
         var sheet = Sheet("Wallet");
         Add(sheet, Heading(Money(balance), 40, Red), 14);
         Add(sheet, Label("Available for café orders", 15, Muted), 12);
         Add(sheet, Heading("Transactions", 25), 32);
-        foreach (var line in Call("wallet").Split('\n').Skip(1))
+        foreach (var line in wallet.Skip(1))
         {
             var f = line.Split('\t');
             long n = long.Parse(f[2]);

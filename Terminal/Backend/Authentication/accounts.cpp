@@ -150,7 +150,7 @@ bool signInOrRegister(bool isStudent, std::string& signedInAccount) {
         if (!std::getline(std::cin, password)) {
             return false;
         }
-        if (password.find_first_not_of("\t\r\n") == std::string::npos) {
+        if (password.find_first_not_of(" \t\r\n") == std::string::npos) {
             std::cout << "Enter a password.\n";
             continue;
         }

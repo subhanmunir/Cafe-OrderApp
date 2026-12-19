@@ -25,6 +25,7 @@ public partial class CafeWindow
 
     void DrawSettings()
     {
+        if (limits == null) return;
         settingList.Children.Clear();
         soldLabels.Clear();
         salesButtons.Clear();

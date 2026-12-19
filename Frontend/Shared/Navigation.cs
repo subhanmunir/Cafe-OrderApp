@@ -43,6 +43,7 @@ public partial class CafeWindow
     void ShowEntry()
     {
         alertedOrders.Clear();
+        readyOrder = null;
         keepAlertsRunning = false;
         if (readyIcon != null) readyIcon.Visible = false;
         if (staff) ChooseCafe(); else Login();
@@ -100,9 +101,9 @@ public partial class CafeWindow
             24, 8, Mint), Dock.Top);
         readyBanner.Visibility = Visibility.Collapsed;
         walletButton = Pin(nav, Btn("Wallet", delegate { Navigate("Wallet"); }, Mint), Dock.Right);
-        RefreshBalance();
+        var wallet = RefreshBalance();
         if (target == "Menu") MenuPage();
-        if (target == "Wallet") WalletPage();
+        if (target == "Wallet") WalletPage(wallet);
         if (target == "Account") AccountPage();
         if (target == "Orders") OrdersPage();
         timer.Start();

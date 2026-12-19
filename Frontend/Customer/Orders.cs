@@ -36,7 +36,8 @@ public partial class CafeWindow
 
     static string OrderStatuses(List<Receipt> orders)
     {
-        return string.Join("\n", orders.Select(order => order.Info[1] + "\t" + order.Info[4]));
+        return string.Join("\n", orders.Select(order => order.Info[1] + "\t" + order.Info[4] +
+            string.Concat(order.Items.Select(item => "\t" + item[4] + "/" + item[5]))));
     }
 
     void AddPickupTracker(StackPanel sheet, string status)
