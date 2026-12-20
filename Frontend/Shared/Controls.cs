@@ -1,3 +1,5 @@
+// Provides shared WPF colours, layout helpers, controls, and confirmation dialogs.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -42,6 +44,7 @@ public partial class CafeWindow
         h.FontFamily = Serif;
         return h;
     }
+    // Build buttons through one helper so event handlers display errors consistently.
     static Button Btn(string title, Action click, Brush bg = null, Brush fg = null, int height = 37)
     {
         var button = new Button { Content = title, FontSize = 14, FontWeight = FontWeights.SemiBold,

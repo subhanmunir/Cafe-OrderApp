@@ -1,3 +1,5 @@
+// Reads saved receipts for customer history, wallet accounting, and the kitchen queue.
+
 #pragma once
 
 struct ReceiptItem {
@@ -48,6 +50,7 @@ bool readOrder(const std::string& number, SavedOrder& order) {
     }
 
     std::string line;
+    // Receipt metadata ends at the Items marker. Lines after it are the original item descriptions.
     bool readingItems = false;
     while (std::getline(file, line)) {
         if (!line.empty() && line.back() == '\r') {
@@ -132,6 +135,7 @@ bool readOrder(const std::string& number, SavedOrder& order) {
     return true;
 }
 
+// An empty account selects all orders. Report unreadable receipts that could belong to the requested account.
 bool loadAccountOrders(const std::string& account, std::vector<SavedOrder>& orders) {
     orders.clear();
     errno = 0;

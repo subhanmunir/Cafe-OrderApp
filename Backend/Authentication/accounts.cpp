@@ -1,3 +1,5 @@
+// Reads and updates line-paired account records for customer and staff sign-in.
+
 #include "../Storage/storage.h"
 #include <string>
 
@@ -21,6 +23,7 @@ bool hasEmailFormat(const std::string& email) {
            email.back() != '.' && email.find_first_of(" \t\r\n") == std::string::npos;
 }
 
+// Prefer saved accounts so password changes override the built-in demo defaults.
 bool findAccount(const std::string& accountKey, std::string& password) {
     std::vector<std::string> records;
     if (!readLines(accountsFile, records) || records.size() % 2 != 0) {
@@ -49,6 +52,7 @@ bool findAccount(const std::string& accountKey, std::string& password) {
     return false;
 }
 
+// Replace the matching password or append a new key and password pair.
 bool storePassword(const std::string& key, const std::string& password) {
     std::vector<std::string> records;
     if (!readLines(accountsFile, records) || records.size() % 2 != 0) {

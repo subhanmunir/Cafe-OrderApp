@@ -1,3 +1,5 @@
+// Returns the wallet balance followed by transaction rows sorted newest first.
+
 #pragma once
 
 std::string walletHistory(const std::string& user) {

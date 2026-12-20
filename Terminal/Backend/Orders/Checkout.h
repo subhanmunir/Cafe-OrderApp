@@ -1,3 +1,5 @@
+// Publishes a paid terminal receipt with the estimated pickup and timed demo settings.
+
 #pragma once
 
 bool saveOrder(const Cafe& cafe, const CartSummary& summary, const std::string& account,

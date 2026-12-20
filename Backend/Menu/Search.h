@@ -1,3 +1,5 @@
+// Converts text to lowercase for case-insensitive matching.
+
 #pragma once
 
 std::string lowerCase(std::string text) {

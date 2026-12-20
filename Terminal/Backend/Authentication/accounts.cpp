@@ -1,3 +1,5 @@
+// Handles terminal account lookup, registration, sign-in, and password changes.
+
 #include <cctype>
 #include "../Storage/storage.h"
 #include <iostream>
@@ -23,6 +25,7 @@ bool hasEmailFormat(const std::string& email) {
            email.back() != '.' && email.find_first_of(" \t\r\n") == std::string::npos;
 }
 
+// Prefer saved accounts so password changes override the built-in demo defaults.
 bool findAccount(const std::string& accountKey, std::string& password) {
     std::vector<std::string> records;
     if (!readLines(accountsFile, records) || records.size() % 2 != 0) {
@@ -68,6 +71,7 @@ bool storePassword(const std::string& key, const std::string& password) {
 }
 }
 
+// Verify the existing password before committing the replacement under the account lock.
 void changePassword(const std::string& account) {
     std::string current;
     std::cout << "Current password (blank to cancel): ";

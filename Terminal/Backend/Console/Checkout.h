@@ -1,3 +1,5 @@
+// Reviews the terminal cart and saves a paid order after confirmation and a wallet check.
+
 #pragma once
 
 void checkout(const Cafe& cafe, std::vector<int>& cart, const std::string& account) {

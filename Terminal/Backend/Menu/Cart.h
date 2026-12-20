@@ -1,3 +1,5 @@
+// Calculates terminal cart totals, receipt lines, and pickup estimates from menu-aligned quantities.
+
 #pragma once
 
 CartSummary summarizeCart(const Cafe& cafe, const std::vector<int>& cart,
@@ -17,6 +19,7 @@ CartSummary summarizeCart(const Cafe& cafe, const std::vector<int>& cart,
         }
         items << item.name << " x " << quantity << " - PKR " << subtotal << '\n';
         summary.total += subtotal;
+        // Add prep time for each portion and mark the estimate incomplete if a dish has no time.
         summary.pickupMinutes += static_cast<long long>(item.prepMinutes) * quantity;
         summary.hasPickupEstimate = summary.hasPickupEstimate && item.prepMinutes > 0;
     }

@@ -1,3 +1,5 @@
+// Validates and pays for the current cart with the customer's demo wallet.
+
 #pragma once
 
 std::string payForCart(const std::string& user, const std::string& a) {
@@ -11,6 +13,7 @@ std::string payForCart(const std::string& user, const std::string& a) {
     require(input.eof(), "Cart does not match the menu. Reopen the app.");
     CartSummary summary = summarizeCart(menu, cart);
     require(summary.total > 0, "Add a dish before checking out.");
+    // Check balance and stock under the same lock used to publish the paid receipt, which records the debit.
     StorageLock lock;
     require(lock.acquired(), "Wallet busy. Try again.");
     Kitchen kitchen;

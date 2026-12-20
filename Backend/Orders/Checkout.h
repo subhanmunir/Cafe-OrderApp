@@ -1,3 +1,5 @@
+// Builds and publishes a receipt for a paid order.
+
 #pragma once
 
 bool saveOrder(const Cafe& cafe, const CartSummary& summary, const std::string& account,

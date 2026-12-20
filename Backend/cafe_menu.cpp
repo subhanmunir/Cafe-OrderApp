@@ -1,3 +1,5 @@
+// Assembles the native menu, wallet, and order modules for the desktop bridge.
+
 #include <algorithm>
 #include <cerrno>
 #include <chrono>
@@ -17,6 +19,7 @@
 #include <map>
 #include "Storage/storage.h"
 
+// Include implementation headers in the order their dependencies are defined.
 namespace {
 #include "Menu/Catalog.h"
 #include "Menu/Cart.h"

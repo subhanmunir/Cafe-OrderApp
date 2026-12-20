@@ -1,3 +1,5 @@
+// Displays saved receipts, pickup progress, and customer actions for each stage of an order.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -20,6 +22,7 @@ public partial class CafeWindow
         public string[] Info;
         public List<string[]> Items = new List<string[]>();
     }
+    // The backend sends one O row per order followed by its I rows for individual dishes.
     List<Receipt> Receipts()
     {
         var result = new List<Receipt>();
@@ -34,6 +37,7 @@ public partial class CafeWindow
     TextBlock progress;
     string stage;
 
+    // Track statuses and ratings so polling can rebuild the page when the available actions change.
     static string OrderStatuses(List<Receipt> orders)
     {
         return string.Join("\n", orders.Select(order => order.Info[1] + "\t" + order.Info[4] +

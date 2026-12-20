@@ -1,3 +1,5 @@
+// Switches between signed-out screens and the customer or staff pages in the main window.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,6 +20,7 @@ public partial class CafeWindow
     StackPanel EntryForm(bool choosing)
     {
         Title = (choosing ? "NUST Cafés" : cafe) + (staff ? "   /   Staff" : "   /   Customer");
+        // Pause polling while displaying an entry form.
         timer.Stop();
         kitchenTimer.Stop();
         var grid = new Grid { Background = Paper };
@@ -40,6 +43,7 @@ public partial class CafeWindow
         return form;
     }
 
+    // Clear pickup notifications before returning to the entry screen.
     void ShowEntry()
     {
         alertedOrders.Clear();
@@ -73,6 +77,7 @@ public partial class CafeWindow
         }
     }
 
+    // Rebuild the page and route to the staff or customer view for the current role.
     void Navigate(string target)
     {
         customerPage = target;

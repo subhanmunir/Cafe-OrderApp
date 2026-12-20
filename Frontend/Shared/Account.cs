@@ -1,3 +1,5 @@
+// Provides password changes and sign-out controls for the signed-in user.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

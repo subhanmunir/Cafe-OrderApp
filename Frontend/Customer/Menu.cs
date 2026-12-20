@@ -1,3 +1,5 @@
+// Builds the menu browser with category filters, search, favourites, and the basket.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -21,6 +23,7 @@ public partial class CafeWindow
     ScrollViewer dishScroll;
     TextBox query;
 
+    // Reload saved favourites and current stock when entering the menu.
     void MenuPage()
     {
         ReadAvailability();
@@ -75,6 +78,7 @@ public partial class CafeWindow
         dishList.Children.Clear();
         string last = null;
         string searchText = query.Text.Trim();
+        // Promote rated dishes on the unfiltered menu and display each dish only once.
         var featured = new List<Dish>();
         if (category == "All items" && searchText.Length == 0) {
             featured = RankedDishes().ToList();

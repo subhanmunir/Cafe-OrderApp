@@ -1,3 +1,5 @@
+// Provides demo wallet recharges and displays the balance and transaction history in the terminal.
+
 #pragma once
 
 void rechargeWallet(const std::string& account) {
@@ -20,6 +22,7 @@ void rechargeWallet(const std::string& account) {
     const StorageLock lock;
     long long balance;
     std::vector<std::string> lines;
+    // | !readWalletBalance(account, balance) |||Check the balance and record the credit under the same lock used by checkout.
     if (!lock.acquired() || !readWalletBalance(account, balance) ||
         amount > std::numeric_limits<long long>::max() - balance || !readLines(rechargeFile, lines)) {
         std::cout << "Could not access the demo wallet. Try again.\n";

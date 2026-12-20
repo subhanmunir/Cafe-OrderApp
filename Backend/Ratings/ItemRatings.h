@@ -1,3 +1,5 @@
+// Aggregates the sum and count of dish ratings from collected orders at the active café.
+
 #pragma once
 
 std::string itemRatings() {
@@ -8,6 +10,7 @@ std::string itemRatings() {
         if (order.cafe != menu.name || order.status != "Collected") continue;
         for (const auto& rating : order.ratings) {
             if (static_cast<std::size_t>(rating.first) > order.items.size()) continue;
+            // Translate the receipt's one-based rating index into the matching item name.
             auto& total = ratings[order.items[rating.first - 1].name];
             total.first += rating.second;
             ++total.second;

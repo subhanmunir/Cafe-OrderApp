@@ -1,3 +1,5 @@
+// Builds personalized suggestions from order frequency and popular picks from customer ratings.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -22,6 +24,7 @@ public partial class CafeWindow
         public decimal Average;
     }
 
+    // Match historic dish names to the current menu before displaying recommendations.
     void AddFrequentlyOrdered(StackPanel parent)
     {
         var counts = new Dictionary<string, long>();
@@ -64,6 +67,7 @@ public partial class CafeWindow
         }
     }
 
+    // Rank currently listed dishes by average rating, with rating count used to break ties.
     IEnumerable<Dish> RankedDishes()
     {
         return dishes.Where(d => itemRatings.ContainsKey(d.Name))

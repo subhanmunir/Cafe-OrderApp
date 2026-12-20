@@ -6,6 +6,7 @@
 
 namespace {
 Cafe menu;
+// Keep identity, counter selection, and the returned response buffer together for each client session.
 struct Session {
     std::string user;
     int counter = 0;
@@ -30,6 +31,7 @@ int positive(const std::string& text) {
 #include "Menu/Favourites.h"
 #include "Payments/History.h"
 #include "Payments/Payment.h"
+// Dispatch commands and format the responses shared by the local app and remote host.
 std::string run(Session& session, const std::string& action, const std::string& a,
                 const std::string& b, const std::string& c) {
     auto& user = session.user;
@@ -64,6 +66,7 @@ std::string run(Session& session, const std::string& action, const std::string& 
         staffCounter = 0;
         return "";
     }
+    // Menu and ratings are public reads. The remaining commands require a signed-in account.
     if (action == "itemratings") return itemRatings();
     require(!user.empty(), "Sign in first.");
     if (action == "logout") {
@@ -95,6 +98,7 @@ std::string run(Session& session, const std::string& action, const std::string& 
             return x.timestamp == y.timestamp ? x.suffix > y.suffix : x.timestamp > y.timestamp;
         });
         for (const auto& order : orders) {
+            // Emit each order header before its item rows so the frontend can group them into a receipt.
             if (action == "orders") {
                 out << "O\t" << order.number << '\t' << order.cafe << '\t' << localDate(order.timestamp)
                     << '\t' << currentStatus(order) << '\t' << pickupStatus(order) << '\t'
@@ -135,6 +139,7 @@ const char* request(Session& session, const char* action, const char* first,
                 "Use a single line.");
         session.response = run(session, action, first, second, third);
     } catch (const std::exception& e) {
+        // Use the leading exclamation mark to tell the frontend to display a command error.
         session.response = std::string("!") + e.what();
     }
     return session.response.c_str();

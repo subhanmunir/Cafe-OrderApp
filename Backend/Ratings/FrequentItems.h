@@ -1,3 +1,5 @@
+// Finds dishes that recur in a customer's non-cancelled orders at the active café.
+
 #pragma once
 
 std::string frequentItems(const std::string& user) {
@@ -7,6 +9,7 @@ std::string frequentItems(const std::string& user) {
     std::map<std::string, long long> counts;
     for (const auto& order : orders) {
         if (order.cafe != menu.name || order.status == "Cancelled") continue;
+        // Count each dish once per order regardless of the number of portions.
         std::set<std::string> items;
         for (const auto& item : order.items) items.insert(item.name);
         for (const auto& name : items) ++counts[name];

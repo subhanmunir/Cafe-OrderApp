@@ -1,3 +1,5 @@
+// Assembles the terminal menu workflow from the native data and console modules.
+
 #include <algorithm>
 #include <cerrno>
 #include <chrono>
@@ -35,6 +37,7 @@ namespace {
 #include "Console/Browse.h"
 }
 
+// Load the active catalogue before passing control to the signed-in café menu.
 bool browseCafeMenu(const std::string& signedInAccount, bool& logout) {
     Cafe cafe;
     if (!loadMenu(cafe)) {

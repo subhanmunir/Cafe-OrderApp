@@ -1,3 +1,5 @@
+// Defines the menu and cart data and loads the active café from the menu file.
+
 #pragma once
 
 const long long startingBalance = 10000;
@@ -30,6 +32,7 @@ bool parsePositiveInteger(const std::string& text, int& value) {
     return (input >> value) && value > 0 && !(input >> extra);
 }
 
+// Parse a pipe-delimited menu row and fill any optional fields supplied by the menu.
 bool parseMenuItem(const std::string& line, MenuItem& item) {
     std::istringstream fields(line);
     std::string price;

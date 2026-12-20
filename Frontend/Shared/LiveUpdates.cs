@@ -1,3 +1,5 @@
+// Refreshes customer stock counts and the staff kitchen board on a shared timer.
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +11,7 @@ public partial class CafeWindow
 {
     readonly DispatcherTimer kitchenTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
 
+    // Availability rows follow the same order as the menu loaded at startup.
     bool ReadAvailability()
     {
         var rows = Call("availability").Split('\n');
@@ -21,6 +24,7 @@ public partial class CafeWindow
         return changed;
     }
 
+    // Reuse the timer across pages and attach the tick handler once per start.
     void StartKitchenTimer(string screen)
     {
         kitchenPage = screen;

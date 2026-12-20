@@ -1,9 +1,12 @@
+// Formats order status and pickup timing for staff-managed and older timed demo orders.
+
 #pragma once
 
 std::string currentStatus(const SavedOrder& order) {
     if (order.demoPickupSeconds <= 0 || order.status != "Pending" || order.timestamp <= 0) {
         return order.status.empty() ? "Unavailable" : order.status;
     }
+    // For a timed demo order, derive progress from elapsed time without rewriting the receipt.
     const long long elapsed = (currentMilliseconds() - order.timestamp) / 1000;
     if (elapsed >= order.demoPickupSeconds) {
         return "Ready for pickup";

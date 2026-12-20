@@ -1,3 +1,5 @@
+// Stores favourites by account, café, and dish name so changes in menu numbering preserve saved dishes.
+
 #pragma once
 
 std::string favouriteItems(const std::string& user, const std::string& action, const std::string& a, const std::string& b) {

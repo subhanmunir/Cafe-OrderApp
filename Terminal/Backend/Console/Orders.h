@@ -1,3 +1,5 @@
+// Displays receipts and lets terminal customers cancel, collect, rate, or reorder.
+
 #pragma once
 
 void reportUpdate(const SavedOrder& order, OrderAction action, int item = 0, int stars = 0) {
@@ -34,6 +36,7 @@ void rateItem(const SavedOrder& order) {
     reportUpdate(order, OrderAction::Rate, number, stars);
 }
 
+// Match receipt dishes to the current catalog and use current prices in the reorder preview.
 bool reorder(const Cafe& cafe, const SavedOrder& order, std::vector<int>& cart) {
     std::vector<int> additions(cart.size(), 0);
     for (const ReceiptItem& item : order.items) {

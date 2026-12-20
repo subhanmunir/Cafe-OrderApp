@@ -1,3 +1,5 @@
+// Offers a single request method for the local DLL and the optional café server.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -23,6 +25,7 @@ public partial class CafeWindow
 
     static string Call(string action, string a = "", string b = "", string c = "")
     {
+        // Read the server address once. The environment setting takes precedence over the file beside the app.
         if (!connectionConfigured) {
             string address = Environment.GetEnvironmentVariable("CAFE_SERVER_URL");
             string settings = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cafe-server.txt");
@@ -30,6 +33,7 @@ public partial class CafeWindow
             if (!string.IsNullOrWhiteSpace(address)) remote = new RemoteCafe(address);
             connectionConfigured = true;
         }
+        // Copy the native response into managed memory before the next request can overwrite it.
         string result = remote == null ? Marshal.PtrToStringAnsi(cafeRequest(action, a, b, c))
             : remote.Request(action, a, b, c);
         if (result.StartsWith("!")) throw new InvalidOperationException(result.Substring(1));

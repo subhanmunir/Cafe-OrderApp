@@ -1,3 +1,5 @@
+// Reconstructs the demo wallet balance and optional history from credits and saved receipts.
+
 #pragma once
 
 struct Transaction {
@@ -34,6 +36,7 @@ bool readWalletBalance(const std::string& account, long long& balance,
             history->push_back({timestamp, amount, "Previous wallet credit"});
         }
     }
+    // A refunded order has no net effect on the balance, but the history shows both entries.
     for (const SavedOrder& order : orders) {
         if (order.payment == demoPayment) {
             if (order.amount > balance) {

@@ -1,3 +1,5 @@
+// Displays the demo wallet balance and transaction history.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,6 +20,7 @@ public partial class CafeWindow
     long balance;
     Button walletButton;
 
+    // The first response line is the balance. Any following lines are dated transactions.
     string[] RefreshBalance()
     {
         var wallet = Call("wallet").Split('\n');

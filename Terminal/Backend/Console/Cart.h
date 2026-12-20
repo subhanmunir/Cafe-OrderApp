@@ -1,3 +1,5 @@
+// Displays and edits the terminal basket and provides pickup estimate and confirmation prompts.
+
 #pragma once
 
 bool showCart(const Cafe& cafe, const std::vector<int>& cart) {
@@ -10,6 +12,7 @@ bool showCart(const Cafe& cafe, const std::vector<int>& cart) {
     return summary.total != 0;
 }
 
+// Use menu item numbers to edit quantities already in the cart.
 void editCart(const Cafe& cafe, std::vector<int>& cart) {
     if (!showCart(cafe, cart)) {
         return;

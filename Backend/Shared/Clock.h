@@ -1,3 +1,5 @@
+// Converts millisecond timestamps to local display times and reads the current clock.
+
 #pragma once
 
 std::string localDate(long long timestamp) {

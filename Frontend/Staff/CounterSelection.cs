@@ -1,3 +1,5 @@
+// Lets staff pick a counter and sign in to that counter's kitchen queue.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

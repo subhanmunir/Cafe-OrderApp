@@ -1,3 +1,5 @@
+// Manages the customer's basket, payment confirmation, and reordering from saved receipts.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -18,6 +20,7 @@ public partial class CafeWindow
     DockPanel basket;
 
     long Total() { return dishes.Sum(d => (long)d.Price * d.Count); }
+    // Use the latest known stock count for immediate feedback. Checkout checks stock again on the backend.
     void Adjust(Dish dish, int change)
     {
         if (change > 0 && dish.Count >= dish.Available)
@@ -69,6 +72,7 @@ public partial class CafeWindow
         if (!Confirm(list + "\n\nPickup at " + cafe + "\nWallet after payment    " + Money(balance - Total()),
                      "Review your order", "Pay " + Money(Total()))) return;
         try {
+            // Send one quantity per menu item in catalog order, including zero quantities.
             selectedOrder = Call("pay", string.Join(" ", dishes.Select(d => d.Count)));
         } catch {
             RefreshBalance();
@@ -80,6 +84,7 @@ public partial class CafeWindow
         Navigate("Orders");
     }
 
+    // Build a proposed cart update using current prices and availability before asking for confirmation.
     void Reorder(Receipt order)
     {
         ReadAvailability();

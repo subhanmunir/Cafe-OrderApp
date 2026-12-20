@@ -1,3 +1,5 @@
+// Guides the customer through contact details and role-specific account registration.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -46,6 +48,7 @@ public partial class CafeWindow
         emailField.Focus();
     }
 
+    // Keep the contact details while collecting the role, password, and CMS ID for students.
     void RegisterRole(string email, string phone, string name)
     {
         var form = EntryForm(true);

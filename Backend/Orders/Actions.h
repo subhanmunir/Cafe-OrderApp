@@ -1,8 +1,11 @@
+// Applies cancellations, pickup confirmations, and item ratings to saved receipts.
+
 #pragma once
 
 enum class OrderAction { Cancel, Collect, Rate };
 
 std::string updateOrder(const SavedOrder& displayed, OrderAction action, int item = 0, int stars = 0) {
+    // Recheck the saved order under the write lock because the displayed copy may be stale.
     const StorageLock lock;
     SavedOrder order;
     if (!lock.acquired() || !readOrder(displayed.number, order) || order.customer != displayed.customer) {

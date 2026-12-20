@@ -1,3 +1,5 @@
+// Creates staff pages and updates them from the kitchen board returned by the backend.
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -72,6 +74,7 @@ public partial class CafeWindow
         bool first = lastBoard == null;
         lastBoard = snapshot;
         var rows = snapshot.Split('\n').Select(line => line.Split('\t')).ToList();
+        // D rows contain dish availability and settings. Q rows contain orders for the selected counter.
         limits = rows.Where(row => row[0] == "D").ToList();
         queue = rows.Where(row => row[0] == "Q").ToList();
         int pending = queue.Count(row => row[3] == "Pending");
@@ -88,6 +91,7 @@ public partial class CafeWindow
         lastWarning = message;
         if (kitchenPage == "Queue") DrawQueue();
         if (kitchenPage == "Item settings" && first) DrawSettings();
+        // Refresh counts and sales buttons in place so polling preserves unsaved edits.
         foreach (var entry in soldLabels)
             entry.Value.Text = SoldText(limits[entry.Key - 1]);
         foreach (var entry in salesButtons)

@@ -1,3 +1,5 @@
+// Polls customer orders and delivers pickup alerts in the window and Windows notification area.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -39,6 +41,7 @@ public partial class CafeWindow
         Activate();
     }
 
+    // Hide the main window on close while the customer has background pickup alerts enabled.
     void KeepPickupAlerts(object sender, CancelEventArgs e)
     {
         if (exitRequested || !keepAlertsRunning || !timer.IsEnabled || string.IsNullOrEmpty(identity)) return;
@@ -94,6 +97,7 @@ public partial class CafeWindow
             readyMessage.Text = ready.Count == 1 ? "Order #" + readyOrder + " is ready for pickup."
                 : ready.Count + " orders are ready for pickup.";
             if (readyOrder == null && readyIcon != null && IsVisible) readyIcon.Visible = false;
+            // Use the order number to show each ready notification only once per sign-in.
             int newlyReady = ready.Count(o => alertedOrders.Add(o.Info[1]));
             if (newlyReady > 0) NotifyReady(newlyReady);
         } catch (Exception) {

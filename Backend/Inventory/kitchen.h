@@ -1,3 +1,5 @@
+// Tracks daily stock, preparation times, and per-counter progress for the active café.
+
 // Kitchen settings and today's sales are read under the checkout lock for writes.
 struct ItemPlan {
     int limit = 30;
@@ -32,6 +34,7 @@ int counterForDish(const std::string& name) {
     return dish == menu.items.end() ? 4 : counterFor(*dish);
 }
 
+// Fold the former snacks counter into counter 4 and derive states for receipts without counter records.
 std::map<int, int> counterStates(const SavedOrder& order) {
     if (!order.counterStates.empty()) {
         auto states = order.counterStates;
@@ -89,12 +92,14 @@ struct Kitchen {
             require(static_cast<bool>(fields >> plan.limit >> plan.minutes >> plan.extra >> plan.stopped)
                     && plan.limit > 0 && plan.minutes > 0 && plan.minutes <= 1440
                     && plan.extra >= 0 && plan.extra <= 2147483647, "Invalid kitchen settings.");
+            // Daily overrides expire at the date change. Saved limits and prep times carry forward.
             if (date != today) {
                 plan.extra = 0;
                 plan.stopped = false;
             }
         }
         for (const auto& order : orders) {
+            // | order.status == "Cancelled" || dayOf(order.timestamp) != today)|Count today's portions from this café's orders and exclude cancelled orders.
             if (order.cafe != menu.name || order.status == "Cancelled" || dayOf(order.timestamp) != today)
                 continue;
             for (const auto& dish : order.items) plans[dish.name].sold += dish.quantity;
@@ -113,6 +118,7 @@ struct Kitchen {
         require(saveLines(settingsPath, lines), "Could not save the kitchen settings.");
     }
 
+    // Capture prep times in the order its nonempty cart lines will appear on the receipt.
     std::vector<int> checkCart(const std::vector<int>& cart) {
         std::vector<int> times;
         for (std::size_t i = 0; i < cart.size(); ++i) {
@@ -127,6 +133,7 @@ struct Kitchen {
         return times;
     }
 
+    // Emit dish rows in catalog order, then active queue rows for the requested staff counter.
     std::string board(int counter) {
         std::ostringstream result;
         for (const auto& dish : menu.items) {
@@ -175,10 +182,12 @@ struct Kitchen {
                 ready ? state->second >= 0 && state->second < 20 : state->second == -1),
                 "Your counter's order status has already changed or is unavailable.");
         state->second = (pickup || ready) ? state->second + 20 : std::stoi(choice);
+        // Derive the customer-facing stage from all counters involved in the order.
         bool allReady = std::all_of(states.begin(), states.end(),
             [](const std::pair<const int, int>& entry) { return entry.second >= 20; });
         bool allCollected = std::all_of(states.begin(), states.end(),
             [](const std::pair<const int, int>& entry) { return entry.second >= 40; });
+        // Estimate completion from the slowest item after applying its counter's delay.
         int base = 0, estimate = 0;
         for (std::size_t i = 0; i < found->items.size() && i < found->itemMinutes.size(); ++i) {
             const int minutes = found->itemMinutes[i];

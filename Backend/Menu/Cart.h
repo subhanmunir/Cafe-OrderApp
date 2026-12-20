@@ -1,3 +1,5 @@
+// Summarizes menu-aligned quantities as receipt lines and a total in rupees.
+
 #pragma once
 
 CartSummary summarizeCart(const Cafe& cafe, const std::vector<int>& cart) {

@@ -1,5 +1,8 @@
+// Provides the terminal menu, search and category views, favourites, and signed-in command loop.
+
 #pragma once
 
+// Show catalog numbers consistently so a dish keeps its number in filtered views.
 void printMenuItem(const Cafe& cafe, std::size_t index) {
     const MenuItem& item = cafe.items[index];
     std::cout << index + 1 << ". " << item.name << " - PKR " << item.price << '\n';
@@ -94,6 +97,7 @@ void favourites(const Cafe& cafe, const std::string& account) {
     }
     const StorageLock lock;
     lines.clear();
+    // | !readLines(favouriteFile, lines))|Reload favourites under the write lock before applying the requested change.
     if (!lock.acquired() || !readLines(favouriteFile, lines)) {
         std::cout << "Could not access favourites. Try again.\n";
         return;
@@ -134,6 +138,7 @@ void showMenu(const Cafe& cafe) {
     }
 }
 
+// Return true for sign-out and false when the customer exits.
 bool browseCafe(const Cafe& cafe, const std::string& account) {
     std::vector<int> cart(cafe.items.size(), 0);
     showMenu(cafe);

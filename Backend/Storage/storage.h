@@ -1,3 +1,5 @@
+// Provides file helpers and cross-process locks for the café's local records.
+
 #ifndef CAFE_STORAGE_H
 #define CAFE_STORAGE_H
 
@@ -31,6 +33,7 @@ int createDirectory(const char* path) {
 #endif
 }
 
+// Hold the relevant lock for the lifetime of the object. Account changes use a separate lock from order and wallet updates.
 class StorageLock {
 public:
     explicit StorageLock(bool forAccounts = false) {
@@ -81,6 +84,7 @@ private:
 #endif
 };
 
+// Treat a missing data file as empty and accept lines with either Windows or Unix endings.
 bool readLines(const std::string& path, std::vector<std::string>& lines) {
     errno = 0;
     std::ifstream input(path);
@@ -99,6 +103,7 @@ bool readLines(const std::string& path, std::vector<std::string>& lines) {
 
 // Writers hold the corresponding storage lock until the replacement is complete.
 bool saveLines(const std::string& path, const std::vector<std::string>& lines) {
+    // Write the complete replacement beside the destination before making it visible to readers.
     const std::string temp = path + ".tmp";
     std::ofstream output(temp);
     if (!output) {

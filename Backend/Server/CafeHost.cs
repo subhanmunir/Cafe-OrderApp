@@ -1,3 +1,5 @@
+// Hosts the café command API and manages native sessions for remote desktop clients.
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -135,6 +137,7 @@ internal static class CafeHost
             return;
         }
         Session session;
+        // | login;|Public reads and sign-in attempts start with temporary sessions. Successful sign-in keeps its session for later requests.
         bool temporary = publicRead || login;
         if (temporary) session = new Session();
         else if (token == null || !sessions.TryGetValue(token, out session) || action == "login" || action == "register") {
@@ -161,6 +164,7 @@ internal static class CafeHost
         }
     }
 
+    // Release the native handle when a session expires or the client signs out.
     static void RemoveSession(string token)
     {
         Session session;

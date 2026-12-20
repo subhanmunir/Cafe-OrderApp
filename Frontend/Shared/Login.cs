@@ -1,3 +1,5 @@
+// Handles customer sign-in by email or phone and staff sign-in for the selected counter.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

@@ -1,3 +1,5 @@
+// Shows low-stock decisions and order actions for the signed-in counter.
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +13,7 @@ public partial class CafeWindow
 
     void DrawQueue()
     {
+        // Preserve the staff member's scroll position when polling refreshes the queue.
         double offset = queueScroll.VerticalOffset;
         queueList.Children.Clear();
         foreach (Dish item in dishes.Where(d => d.Counter == selectedCounter && limits[d.Id-1][1] == "0")) {
@@ -51,6 +54,7 @@ public partial class CafeWindow
                         Call("advance", row[1], "ready");
                         RefreshKitchen();
                     }, Green, White));
+                // Offer handover only after every counter has marked its part of the order ready.
                 } else if (row[6] == "1") {
                     Add(buttons, Btn("Confirm pickup", delegate {
                         if (!Confirm("Check the customer’s receipt for order #" + row[1] +

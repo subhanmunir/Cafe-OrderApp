@@ -1,3 +1,5 @@
+// Defines the shared WPF window, app startup, and state used by its customer and staff pages.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,6 +17,7 @@ using System.Windows.Threading;
 
 public partial class CafeWindow : Window
 {
+// The build selects the role for each executable from the same window source.
 #if STAFF
     static readonly bool staff = true;
 #else
@@ -54,6 +57,7 @@ public partial class CafeWindow : Window
         MinWidth = Math.Min(900, Width);
         MinHeight = Math.Min(550, Height);
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        // The first row names the active café. The remaining rows define dishes in catalog order.
         var menu = Call("menu").Split('\n');
         cafe = menu[0];
         foreach (string line in menu.Skip(1))

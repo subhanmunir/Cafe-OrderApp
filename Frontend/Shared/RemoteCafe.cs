@@ -1,3 +1,5 @@
+// Sends café requests to the optional HTTP host and carries the current session token.
+
 using System;
 using System.IO;
 using System.Net;
@@ -14,6 +16,7 @@ internal sealed class RemoteCafe
         endpoint = new Uri(ValidateAddress(address), "cafe");
     }
 
+    // Accept a base server URL. Plain HTTP is reserved for local testing.
     internal static Uri ValidateAddress(string address)
     {
         Uri uri;
@@ -36,6 +39,7 @@ internal sealed class RemoteCafe
         if (!string.IsNullOrEmpty(token)) request.Headers[SessionHeader] = token;
         try {
             using (var payload = new MemoryStream()) {
+                // Write four length-prefixed UTF-8 strings in the same order the host reads them.
                 using (var writer = new BinaryWriter(payload, Encoding.UTF8, true)) {
                     writer.Write(action);
                     writer.Write(first);

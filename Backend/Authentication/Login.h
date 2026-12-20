@@ -1,3 +1,5 @@
+// Validates customer credentials and contact profiles, then associates the account with the current session.
+
 #pragma once
 
 void authenticate(Session& session, bool signup, bool student, std::string id, const std::string& password) {
@@ -17,6 +19,7 @@ void authenticate(Session& session, bool signup, bool student, std::string id, c
     require(lock.acquired(), "Accounts are busy. Try again.");
     std::string saved, old;
     bool exists = findAccount(key, saved);
+    // Look up the original visitor key so accounts created before email normalization can still sign in.
     bool hasLegacy = !legacy.empty() && findAccount(legacy, old);
     if (signup) {
         require(!exists && !hasLegacy, "This account already exists. Sign in instead.");
@@ -28,6 +31,7 @@ void authenticate(Session& session, bool signup, bool student, std::string id, c
     session.user = key;
 }
 
+// Normalize phone numbers for storage and lookup by removing accepted formatting characters.
 std::string phoneDigits(const std::string& input) {
     std::string digits;
     for (std::size_t i = 0; i < input.size(); ++i) {
@@ -108,6 +112,7 @@ std::string customerContact(Session& session, const std::string& action, const s
             records.push_back(account);
             records.push_back(password);
         }
+        // Store contact data as a separate record tied to the existing account key.
         records.push_back("profile " + account);
         records.push_back(email + '\t' + phone + '\t' + name);
         require(saveLines(accountsFile, records), "Could not save your account.");

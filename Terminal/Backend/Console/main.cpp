@@ -1,3 +1,5 @@
+// Runs the terminal app's role selection, account sign-in, and café browsing loop.
+
 #include <iostream>
 #include <string>
 
@@ -22,6 +24,7 @@ int main() {
         const bool isStudent = choice =="1";
         std::string signedInAccount;
         if (signInOrRegister(isStudent, signedInAccount)) {
+            // Return to role selection after explicit sign-out. Exiting the menu ends the program.
             bool logout = false;
             if (!browseCafeMenu(signedInAccount, logout)) {
                 return 1;

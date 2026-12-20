@@ -1,3 +1,5 @@
+// Maps dish names to tiles in the embedded menu photo sheets.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -46,6 +48,7 @@ public partial class CafeWindow
         { "Rice", 33 }, { "Curry", 35 }, { "Bread", 36 }
     };
 
+    // Load the sheet from the executable's resources before the stream is disposed.
     static BitmapImage LoadMenuPhotoSheet(string name)
     {
         var bitmap = new BitmapImage();
@@ -59,6 +62,7 @@ public partial class CafeWindow
         return bitmap;
     }
 
+    // Use the dish photo when available, then fall back to a category photo or the café cover. Cache crops by tile.
     ImageSource DishPhoto(Dish dish)
     {
         int slot;

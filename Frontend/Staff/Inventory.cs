@@ -1,3 +1,5 @@
+// Lets staff change preparation times, daily portion limits, and sales status for their counter.
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,6 +34,7 @@ public partial class CafeWindow
         foreach (Dish item in dishes.Where(d => d.Counter == selectedCounter)) {
             Dish dish = item;
             if (dish.Name.IndexOf(filter.Text.Trim(), StringComparison.OrdinalIgnoreCase) < 0) continue;
+            // Dish IDs start at one. The plan rows use the same catalog order with zero-based indexing.
             var plan = limits[dish.Id-1];
             var limit = Field();
             var minutes = Field();

@@ -1,3 +1,5 @@
+// Shows the café directory and highlights dishes from ratings and the customer's order history.
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,6 +17,7 @@ using System.Windows.Threading;
 
 public partial class CafeWindow
 {
+    // Only the active café opens a menu. Upcoming cafés are displayed as informational cards.
     void CustomerCafes(string[] upcoming)
     {
         Title = "NUST Cafés   /   Customer";
